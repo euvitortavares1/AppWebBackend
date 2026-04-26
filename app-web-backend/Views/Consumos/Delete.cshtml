@@ -1,0 +1,27 @@
+@model app_web_backend.Models.Consumo
+@{ ViewData["Title"] = "Excluir Consumo"; }
+
+<h1>Excluir Consumo</h1>
+<h3 class="text-danger">Tem certeza que deseja excluir este consumo?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Descrição</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Descricao)</dd>
+        <dt class="col-sm-3">Data</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Data)</dd>
+        <dt class="col-sm-3">Quilometragem</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Km)</dd>
+        <dt class="col-sm-3">Valor</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Valor)</dd>
+        <dt class="col-sm-3">Combustível</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Tipo)</dd>
+        <dt class="col-sm-3">Veículo</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Veiculo!.Nome)</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Confirmar Exclusão" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

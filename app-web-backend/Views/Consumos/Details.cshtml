@@ -1,0 +1,25 @@
+@model app_web_backend.Models.Consumo
+@{ ViewData["Title"] = "Detalhes do Consumo"; }
+
+<h1>Detalhes do Consumo</h1>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Descrição</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Descricao)</dd>
+        <dt class="col-sm-3">Data</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Data)</dd>
+        <dt class="col-sm-3">Quilometragem</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Km)</dd>
+        <dt class="col-sm-3">Valor</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Valor)</dd>
+        <dt class="col-sm-3">Combustível</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Tipo)</dd>
+        <dt class="col-sm-3">Veículo</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Veiculo!.Nome)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>

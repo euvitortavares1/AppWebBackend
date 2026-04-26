@@ -1,0 +1,51 @@
+@model app_web_backend.Models.Consumo
+@{ ViewData["Title"] = "Editar Consumo"; }
+
+<h1>Editar Consumo</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Descricao" class="form-label">Descrição</label>
+                <input asp-for="Descricao" class="form-control" />
+                <span asp-validation-for="Descricao" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Data" class="form-label">Data</label>
+                <input asp-for="Data" class="form-control" type="date" />
+                <span asp-validation-for="Data" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Km" class="form-label">Quilometragem</label>
+                <input asp-for="Km" class="form-control" />
+                <span asp-validation-for="Km" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Valor" class="form-label">Valor (R$)</label>
+                <input asp-for="Valor" class="form-control" />
+                <span asp-validation-for="Valor" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tipo" class="form-label">Tipo de Combustível</label>
+                <select asp-for="Tipo" class="form-control" asp-items="Html.GetEnumSelectList<app_web_backend.Models.TipoCombustivel>()"></select>
+                <span asp-validation-for="Tipo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="VeiculoId" class="form-label">Veículo</label>
+                <select asp-for="VeiculoId" class="form-control" asp-items="ViewBag.VeiculoId"></select>
+                <span asp-validation-for="VeiculoId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

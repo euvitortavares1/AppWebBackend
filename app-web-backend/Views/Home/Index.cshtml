@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Bem-vindo ao App Web Backend</h1>
+    <p class="lead">Sistema de controle de consumo de combustível por veículo.</p>
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <p>
+            <a class="btn btn-primary" asp-controller="Veiculos" asp-action="Index">Meus Veículos</a>
+            <a class="btn btn-secondary" asp-controller="Consumos" asp-action="Index">Consumos</a>
+        </p>
+    }
+    else
+    {
+        <p>
+            <a class="btn btn-primary" asp-controller="Usuarios" asp-action="Login">Fazer Login</a>
+        </p>
+    }
+</div>
